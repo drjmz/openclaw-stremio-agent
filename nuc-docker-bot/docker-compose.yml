@@ -1,0 +1,14 @@
+services:
+  stremio-bot:
+    build: .
+    container_name: stremio_bot
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env
+    volumes:
+      # Maps your host media drive to the exact path the script expects internally
+      - /mnt/media/Library:/mnt/media/Library
+      # Keeps the queue persistent across container restarts
+      - ./queue.json:/app/queue.json
